@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7c2d12">
+    <meta name="description" content="Study Notes Hub — free subject-wise notes for BCA students: C, Java, DBMS, Operating Systems, Computer Networks and Python. Searchable, with code examples and reading progress. No signup.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='28' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EN%3C/text%3E%3C/svg%3E">
+    <title>Study Notes Hub — Free BCA Notes (C, Java, DBMS, OS, CN, Python)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="hero">
+            <p class="eyebrow">Free forever · For every BCA student</p>
+            <h1>Study Notes <span>Hub</span></h1>
+            <p class="subtitle">Crisp, exam-ready notes for C, Java, DBMS, Operating Systems, Computer Networks and Python — with code you can copy and progress you can track.</p>
+            <div class="search-row">
+                <input id="searchInput" type="search" placeholder="🔍 Search topics, keywords or code — try “factorial” or “deadlock”…" aria-label="Search notes">
+                <button type="button" class="btn ghost fav-filter-btn" id="favFilterBtn" aria-pressed="false">★ Favorites only</button>
+            </div>
+        </header>
+
+        <div class="layout" id="browseView">
+            <aside class="subject-rail" aria-label="Subjects">
+                <div id="subjectList"></div>
+                <div class="rail-progress card-lite">
+                    <span>Overall progress</span>
+                    <div class="progress-track"><span id="overallProgressFill"></span></div>
+                    <small id="overallProgressText">0 of 24 topics done</small>
+                </div>
+            </aside>
+
+            <section class="topics-area" aria-label="Topics">
+                <div class="topics-head">
+                    <h2 id="topicsTitle">All subjects</h2>
+                    <span class="topics-count" id="topicsCount"></span>
+                </div>
+                <div class="topic-grid" id="topicGrid"></div>
+                <div class="empty-state" id="topicsEmpty" hidden>
+                    <div class="empty-icon">🔍</div>
+                    <h3>No topics match</h3>
+                    <p>Try a different search or subject.</p>
+                    <button type="button" class="btn ghost" id="clearSearchBtn">Clear search</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="reader" id="readerView" hidden aria-label="Note reader">
+            <button type="button" class="btn ghost small" id="readerBackBtn">← Back to notes</button>
+            <article class="reader-card">
+                <div class="reader-head">
+                    <span class="subject-badge" id="readerSubject"></span>
+                    <span class="reader-meta" id="readerMeta"></span>
+                    <span class="spacer"></span>
+                    <button type="button" class="btn ghost small" id="readerFavBtn">☆ Favorite</button>
+                    <button type="button" class="btn ghost small" id="readerPrintBtn">🖨 Print</button>
+                </div>
+                <h2 id="readerTitle"></h2>
+                <ul class="point-list" id="readerPoints"></ul>
+                <div class="code-block-wrap" id="readerCodeWrap" hidden>
+                    <div class="code-block-head">
+                        <span class="mono" id="readerCodeLabel">Code</span>
+                        <button type="button" class="btn ghost small" id="copyCodeBtn">Copy code</button>
+                    </div>
+                    <pre class="code-block"><code id="readerCode"></code></pre>
+                </div>
+                <div class="tip-box" id="readerTip"></div>
+                <div class="reader-actions">
+                    <button type="button" class="btn primary" id="readerDoneBtn">Mark as done ✓</button>
+                    <span class="spacer"></span>
+                    <button type="button" class="btn ghost" id="readerPrevBtn">← Previous</button>
+                    <button type="button" class="btn ghost" id="readerNextBtn">Next →</button>
+                </div>
+            </article>
+        </section>
+
+        <footer class="foot">
+            Study Notes Hub by <a href="https://atharva2565-glitch.github.io/code-with-atharva-portfolio/">Atharva Suryawanshi</a> ·
+            Made for students, free forever · Progress saved in your browser
+        </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="script.js"></script>
+</body>
+</html>
